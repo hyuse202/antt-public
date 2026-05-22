@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANTT — Tổng hợp ôn thi giữa kỳ</title>
+<style>
+  :root {
+    --bg: #0f0f1a;
+    --surface: #1a1a2e;
+    --surface2: #222240;
+    --border: #2a2a4a;
+    --text: #e0e0f0;
+    --text-dim: #9090b0;
+    --accent: #7c7cff;
+    --accent2: #ff7c7c;
+    --accent3: #7cff9c;
+    --accent4: #ffcc7c;
+    --code-bg: #151528;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.7; padding: 0;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a1a3e 0%, #2a1a4e 50%, #1a2a3e 100%);
+    padding: 40px 20px; border-radius: 16px; margin-bottom: 32px;
+    border: 1px solid var(--border); text-align: center;
+  }
+  .header h1 { font-size: 1.8em; margin-bottom: 8px; }
+  .header .subtitle {
+    color: var(--text-dim); font-size: 0.95em;
+    background: rgba(124,124,255,0.1); display: inline-block;
+    padding: 4px 16px; border-radius: 20px;
+  }
+
+  /* Section headings */
+  h2 {
+    font-size: 1.35em; margin: 36px 0 16px;
+    padding: 10px 16px; border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    background: linear-gradient(90deg, rgba(124,124,255,0.08), transparent);
+  }
+  h2.section-a { border-left-color: var(--accent); }
+  h2.section-b { border-left-color: var(--accent2); }
+  h2.section-c { border-left-color: var(--accent3); }
+  h2.section-d { border-left-color: var(--accent4); }
+
+  h3 {
+    font-size: 1.1em; margin: 24px 0 12px;
+    padding: 6px 12px; border-radius: 6px;
+    background: rgba(124,124,255,0.05);
+  }
+  h4 { font-size: 1em; margin: 20px 0 10px; color: var(--accent3); }
+
+  p { margin: 10px 0; }
+
+  /* Tables */
+  table {
+    width: 100%; border-collapse: collapse;
+    margin: 12px 0; border-radius: 8px; overflow: hidden;
+  }
+  th, td {
+    padding: 8px 14px; text-align: left;
+    border: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface2);
+    font-weight: 600; color: var(--accent);
+  }
+  td { background: var(--surface); }
+  tr:hover td { background: #252545; }
+
+  /* Code blocks */
+  pre {
+    background: var(--code-bg); padding: 16px 20px;
+    border-radius: 10px; overflow-x: auto;
+    font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+    font-size: 0.88em; line-height: 1.5;
+    border: 1px solid var(--border);
+    margin: 12px 0;
+  }
+  code {
+    font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+    background: rgba(124,124,255,0.1);
+    padding: 2px 6px; border-radius: 4px; font-size: 0.9em;
+  }
+  pre code {
+    background: none; padding: 0; border-radius: 0;
+  }
+
+  /* Blockquote */
+  blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 10px 16px; margin: 12px 0;
+    background: rgba(124,124,255,0.05);
+    border-radius: 0 8px 8px 0;
+    color: var(--text-dim);
+  }
+
+  /* Lists */
+  ul, ol { margin: 8px 0 8px 24px; }
+  li { margin: 4px 0; }
+
+  /* Separator */
+  hr {
+    border: none; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 32px 0;
+  }
+
+  /* Card for key concepts */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px; margin: 16px 0;
+  }
+  .card.key {
+    border-left: 4px solid var(--accent4);
+    background: linear-gradient(135deg, rgba(255,204,124,0.05), var(--surface));
+  }
+
+  /* Formula highlight */
+  .formula {
+    text-align: center; font-size: 1.1em; padding: 12px;
+    background: rgba(124,124,255,0.08);
+    border-radius: 8px; margin: 10px 0;
+    font-weight: 500;
+  }
+
+  /* Tag badges */
+  .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    font-size: 0.78em; font-weight: 600; margin: 2px;
+  }
+  .tag-blue { background: rgba(124,124,255,0.2); color: #7c7cff; }
+  .tag-red { background: rgba(255,124,124,0.2); color: #ff7c7c; }
+  .tag-green { background: rgba(124,255,156,0.2); color: #7cff9c; }
+  .tag-yellow { background: rgba(255,204,124,0.2); color: #ffcc7c; }
+
+  /* Strong emphasis */
+  strong { color: var(--accent); }
+  .strong-red strong { color: var(--accent2); }
+
+  /* Two-column layout */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin: 16px 0;
+  }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Checkmark list */
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li::before { content: "✅ "; }
+
+  /* Arrow diagram in pre */
+  pre.diagram { background: rgba(124,124,255,0.03); }
+
+  .footer {
+    text-align: center; padding: 40px 0; color: var(--text-dim);
+    font-size: 1em;
+  }
+  .footer span { font-size: 1.2em; }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .header { background: #f0f0f8; border-color: #ccc; }
+    th, td { border-color: #ccc; }
+    td { background: #fafafa; }
+    pre { background: #f5f5f5; border-color: #ddd; }
+    .card { background: #fafafa; border-color: #ddd; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>📚 ANTT — Tổng hợp ôn thi giữa kỳ</h1>
+    <div class="subtitle">
+      Classical Ciphers → DES/3DES → RSA → Chữ ký số
+      <span style="opacity:0.6; margin-left:8px;">(Bỏ AES)</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PHẦN 1: MẬT MÃ CỔ ĐIỂN -->
+  <!-- ============================================================ -->
+  <h2 class="section-a">🅰️ Phần 1: Mật mã cổ điển</h2>
+
+  <h3>1.1 Caesar Cipher</h3>
+  <table>
+    <tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+    <tr><td>Loại</td><td><span class="tag tag-blue">Substitution</span> — monoalphabetic</td></tr>
+    <tr><td>Khoá</td><td>Số nguyên k ∈ [1, 25]</td></tr>
+    <tr><td>Công thức</td><td class="formula" style="margin:0; background:none; text-align:left; padding:0;">C = (P + k) mod 26 &nbsp;|&nbsp; P = (C − k) mod 26</td></tr>
+    <tr><td>Độ an toàn</td><td><span class="tag tag-red">Rất yếu</span> — chỉ 25 khoá, brute-force dễ dàng</td></tr>
+  </table>
+
+  <h3>1.2 Vigenère Cipher</h3>
+  <table>
+    <tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+    <tr><td>Loại</td><td><span class="tag tag-blue">Substitution</span> — <strong>polyalphabetic</strong> (khoá thay đổi)</td></tr>
+    <tr><td>Công thức</td><td>Cᵢ = (Pᵢ + Kᵢ) mod 26</td></tr>
+    <tr><td>Giải mã</td><td>Pᵢ = (Cᵢ − Kᵢ) mod 26</td></tr>
+    <tr><td>Tấn công</td><td>Kasiski + Index of Coincidence → tìm độ dài khoá</td></tr>
+  </table>
+
+  <pre>Plaintext:  A T T A C K
+Khoá:       L E M O N L
+            ↓ ↓ ↓ ↓ ↓ ↓
+Ciphertext: L X X O P V</pre>
+
+  <h3>1.3 Playfair Cipher</h3>
+  <table>
+    <tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+    <tr><td>Loại</td><td><span class="tag tag-blue">Substitution</span> — <strong>digraph</strong> (từng cặp 2 ký tự)</td></tr>
+    <tr><td>Ma trận</td><td><strong>5×5</strong> — I/J gộp 1 ô hoặc bỏ J</td></tr>
+    <tr><td>Cách tạo</td><td>Điền từ khoá trước, còn lại là alphabet</td></tr>
+  </table>
+
+  <p><strong>Cách mã hoá 2 ký tự (P₁, P₂):</strong></p>
+  <pre>Cùng hàng → dịch phải 1 (cuối → đầu)
+Cùng cột → dịch xuống 1 (cuối → đầu)
+Khác → hình chữ nhật: lấy cùng hàng, đổi cột</pre>
+
+  <h3>1.4 Monoalphabetic Cipher (tổng quát)</h3>
+  <table>
+    <tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+    <tr><td>Loại</td><td>Substitution — <strong>monoalphabetic</strong> (mỗi ký tự → 1 ký tự khác qua permutation)</td></tr>
+    <tr><td>Khoá</td><td>Bảng ánh xạ 26 ký tự (hoán vị bất kỳ của bảng chữ cái)</td></tr>
+    <tr><td>Số khoá</td><td><strong>26! ≈ 2⁸⁸</strong> — rất lớn, không thể brute-force</td></tr>
+    <tr><td>Công thức</td><td>C = f(P) với f : A→Z là song ánh | P = f⁻¹(C)</td></tr>
+    <tr><td>Tấn công</td><td><span class="tag tag-red">Frequency analysis</span> — dùng tần suất chữ cái (E, T, A, O,...)</td></tr>
+  </table>
+
+  <div class="card">
+    <strong>Caesar là trường hợp đặc biệt</strong> của Monoalphabetic, với f là dịch chuyển cố định.
+  </div>
+
+  <h3>1.5 Railfence Cipher</h3>
+  <table>
+    <tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+    <tr><td>Loại</td><td><strong>Transposition</strong> (hoán vị) — không thay đổi ký tự, chỉ đổi vị trí</td></tr>
+    <tr><td>Cơ chế</td><td>Viết chữ theo đường ziczac xuống các "hàng rào" (rails) rồi đọc theo hàng</td></tr>
+    <tr><td>Khoá</td><td>Số hàng rào (số rails) k</td></tr>
+  </table>
+
+  <pre>Plaintext = "HELLO WORLD", k = 3 rails:
+
+H . . . O . . . R . . .    → H O R
+. E . L . W . D .        → E L W D
+. . L . . . O . . .        → L O
+
+→ Ciphertext: HOR ELWD LO   (đọc lần lượt từng hàng)</pre>
+
+  <p><strong>Cách giải mã:</strong> Dùng số rails và độ dài cipher để tính số ký tự mỗi hàng, rồi điền ngược lại.</p>
+
+  <h3>1.6 One-Time Pad (OTP)</h3>
+  <table>
+    <tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+    <tr><td>Loại</td><td><strong>Stream cipher</strong> — mã hoá từng bit/ký tự</td></tr>
+    <tr><td>Khoá</td><td><strong>Dài bằng plaintext</strong> — ngẫu nhiên tuyệt đối</td></tr>
+    <tr><td>Công thức</td><td><strong>Cᵢ = Pᵢ ⊕ Kᵢ</strong> (XOR từng bit) | Pᵢ = Cᵢ ⊕ Kᵢ</td></tr>
+    <tr><td>Độ an toàn</td><td><span class="tag tag-green">🥇 Perfect Secrecy (Shannon)</span> — an toàn tuyệt đối!</td></tr>
+  </table>
+
+  <div class="card" style="border-left-color: var(--accent3);">
+    <strong>Điều kiện OTP an toàn tuyệt đối:</strong>
+    <ol>
+      <li>Khoá thực sự ngẫu nhiên (không pseudo-random)</li>
+      <li>Khoá dài bằng hoặc hơn plaintext</li>
+      <li><strong>Không bao giờ dùng lại khoá</strong> (one-time!)</li>
+      <li>Khoá phải bí mật tuyệt đối</li>
+    </ol>
+  </div>
+
+  <div class="card" style="border-left: 3px solid var(--accent2); background: rgba(255,124,124,0.05);">
+    <strong>⚠️ Nếu dùng lại khoá:</strong> C₁ ⊕ C₂ = (P₁⊕K) ⊕ (P₂⊕K) = <strong>P₁ ⊕ P₂</strong> — mất hoàn toàn bảo mật!
+  </div>
+
+  <h3>1.7 So sánh Classical Ciphers</h3>
+  <table>
+    <tr><th>Cipher</th><th>Loại</th><th>Đơn vị</th><th>Khoá</th><th>Cách phá</th></tr>
+    <tr><td>Caesar</td><td>Monoalphabetic</td><td>1 ký tự</td><td>1 số (25)</td><td>Brute-force</td></tr>
+    <tr><td><strong>Monoalphabetic</strong></td><td>Monoalphabetic</td><td>1 ký tự</td><td>hoán vị 26 (26!)</td><td>Frequency analysis</td></tr>
+    <tr><td>Vigenère</td><td><strong>Poly</strong>alphabetic</td><td>1 ký tự</td><td>1 từ</td><td>Kasiski + IC</td></tr>
+    <tr><td>Playfair</td><td>Digraph</td><td>2 ký tự</td><td>1 từ</td><td>Frequency bi-gram</td></tr>
+    <tr><td><strong>Railfence</strong></td><td><strong>Transposition</strong></td><td>toàn bộ</td><td>số rails</td><td>Anagramming</td></tr>
+    <tr><td><strong>OTP</strong></td><td>Stream</td><td>1 bit</td><td>dài = P</td><td><span class="tag tag-green">🥇 Không thể phá</span></td></tr>
+  </table>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <!-- PHẦN 2: DES -->
+  <!-- ============================================================ -->
+  <h2 class="section-b">🅱️ Phần 2: DES (Data Encryption Standard)</h2>
+
+  <h3>2.1 Thông số cơ bản</h3>
+  <table>
+    <tr><th>Tham số</th><th>Giá trị</th></tr>
+    <tr><td>Block size</td><td><strong>64 bit</strong></td></tr>
+    <tr><td>Key size (thô)</td><td>64 bit (8 parity)</td></tr>
+    <tr><td>Key size (thực)</td><td><strong>56 bit</strong></td></tr>
+    <tr><td>Cấu trúc</td><td><strong>Feistel network</strong></td></tr>
+    <tr><td>Số vòng</td><td><strong>16</strong></td></tr>
+    <tr><td>Mỗi vòng xử lý</td><td><strong>32 bit</strong> (nửa block)</td></tr>
+  </table>
+
+  <h3>2.2 Cấu trúc Feistel</h3>
+  <pre>INPUT: 64-bit block
+    │
+    ▼
+┌───────────────┐
+│ IP (Initial   │  ← hoán vị 64 bit
+│ Permutation)  │
+└───────┬───────┘
+        │
+   ┌────┴────┐
+   │ L₀=32b  │ R₀=32b
+   └────┬────┘
+        │
+   Vòng 1 → 16:
+        │
+   Lᵢ = Rᵢ₋₁
+   Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, Kᵢ)
+        │
+   ┌────┴────┐      ← <strong>KHÔNG</strong> swap L-R ở vòng cuối!
+   │ L₁₆     │ R₁₆
+   └────┬────┘
+        │
+┌───────┴───────┐
+│ IP⁻¹ (Inverse │  ← hoán vị ngược → 64 bit output
+│ Permutation)  │
+└───────────────┘</pre>
+
+  <h3>2.3 Hàm f trong DES (cốt lõi)</h3>
+  <pre>Rᵢ₋₁ (32 bit)
+    │
+    ▼
+┌───────────┐
+│ E-box     │  ← Expansion: 32 → 48 bit
+│ (mở rộng) │
+└─────┬─────┘
+      │
+      ▼
+  48 bit R' ⊕ Kᵢ (48 bit)
+      │
+      ▼
+┌───────────┐
+│ S-box ×8  │  ← 8 hộp, mỗi hộp: 6→4 bit
+│ S₁...S₈   │  → 48 bit → 32 bit
+└─────┬─────┘
+      │
+      ▼
+┌───────────┐
+│ P-box     │  ← hoán vị cố định
+│ (hoán vị) │
+└─────┬─────┘
+      │
+      ▼
+  32 bit → f(Rᵢ₋₁, Kᵢ)</pre>
+
+  <div class="card">
+    <strong>S-box:</strong> 8 hộp, mỗi hộp là bảng <strong>4×16</strong>
+    <ul>
+      <li>Bit 1&6 → chọn hàng (0-3)</li>
+      <li>Bit 2-5 → chọn cột (0-15)</li>
+      <li>Output: số 4 bit tương ứng</li>
+    </ul>
+  </div>
+
+  <h3>2.4 Lịch khoá DES (Key Schedule)</h3>
+  <pre>Khoá 64 bit (8 parity bit ở vị trí 8, 16, ..., 64)
+    │
+    ▼
+┌──────────────┐
+│ PC-1         │  ← bỏ 8 parity bit → 56 bit
+│ (Permuted    │
+│  Choice 1)   │
+└──────┬───────┘
+       │
+   ┌───┴───┐
+   │ C₀ 28b│ D₀ 28b
+   └───┬───┘
+       │
+    Vòng 1→16: dịch trái Cᵢ, Dᵢ
+    <strong>Vòng 1,2,9,16: dịch 1 bit</strong>
+    <strong>Vòng còn lại: dịch 2 bit</strong>
+       │
+       ▼
+┌──────────────┐
+│ PC-2         │  ← chọn 48 từ 56 bit
+│ (Permuted    │
+│  Choice 2)   │
+└──────┬───────┘
+       │
+   Subkey Kᵢ (48 bit)</pre>
+
+  <h3>2.5 Điểm yếu của DES</h3>
+  <ol>
+    <li><strong>Khoá 56 bit</strong> — brute-force khả thi (Deep Crack 1998, $250k, 56 giờ)</li>
+    <li><strong>Weak keys</strong> — 4 khoá làm K₁=K₂=...=K₁₆ (mã hoá 2 lần ra lại bản rõ)<br>
+      <code>0x0000000000000000</code>, <code>0xFFFFFFFFFFFFFFFF</code>, ...</li>
+    <li><strong>Semi-weak keys</strong> — 6 cặp khoá, K của cặp này = K' của cặp kia</li>
+    <li><strong>DES là deterministic</strong> — cùng P + cùng K → cùng C (không có IV)</li>
+  </ol>
+
+  <h3>2.6 Double DES (2DES)</h3>
+  <table>
+    <tr><th>Công thức</th><th>An toàn kỳ vọng</th><th>An toàn thực tế</th></tr>
+    <tr><td>C = E(K₂, E(K₁, P))</td><td>2¹¹²</td><td><strong class="strong-red">2⁵⁷</strong></td></tr>
+  </table>
+
+  <h4>Meet-in-the-Middle Attack</h4>
+  <pre>Bước 1: Mã hoá P với mọi K₁ → bảng (giá_trị → K₁)   [2⁵⁶]
+Bước 2: Giải mã C với mọi K₂ → tra bảng               [2⁵⁶]
+Bước 3: Trùng → tìm được (K₁, K₂)                     [2⁵⁶ + 2⁵⁶ = 2⁵⁷]
+
+Time-memory tradeoff: tốn bộ nhớ 2⁵⁶ entry</pre>
+
+  <h3>2.7 Triple DES (3DES)</h3>
+  <h4>3DES-EDE (Encrypt-Decrypt-Encrypt)</h4>
+  <div class="formula">C = E(K₃, D(K₂, E(K₁, P)))</div>
+
+  <table>
+    <tr><th>Chế độ</th><th>Quan hệ</th><th>Độ an toàn</th></tr>
+    <tr><td><strong>3-key</strong></td><td>K₁ ≠ K₂ ≠ K₃</td><td><strong>168 bit</strong></td></tr>
+    <tr><td><strong>2-key</strong></td><td>K₁ = K₃ ≠ K₂</td><td>~<strong>80 bit</strong> (MITM nâng cao)</td></tr>
+    <tr><td><strong>1-key</strong></td><td>K₁ = K₂ = K₃</td><td>56 bit (tương thích DES)</td></tr>
+  </table>
+
+  <div class="card">
+    <strong>Tại sao E-D-E?</strong> → Tương thích ngược DES: nếu K₁=K₂=K₃ thì E(D(E(P))) = E(P) = DES
+  </div>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <!-- PHẦN 3: MẬT MÃ KHOÁ CÔNG KHAI -->
+  <!-- ============================================================ -->
+  <h2 class="section-c">🅲 Phần 3: Mật mã khoá công khai</h2>
+
+  <h3>3.1 Symmetric vs Asymmetric</h3>
+  <table>
+    <tr><th></th><th><span class="tag tag-blue">🔑 Symmetric</span></th><th><span class="tag tag-green">🔑 Asymmetric</span></th></tr>
+    <tr><td>Số khoá</td><td><strong>1 khoá</strong></td><td><strong>2 khoá</strong> (Public + Private)</td></tr>
+    <tr><td>Ví dụ</td><td>DES, 3DES, AES</td><td>RSA, Diffie-Hellman</td></tr>
+    <tr><td>Tốc độ</td><td>⚡ Nhanh</td><td>🐢 Chậm (1000×)</td></tr>
+    <tr><td>Dùng cho</td><td>Dữ liệu lớn</td><td>Trao đổi khoá, chữ ký số</td></tr>
+  </table>
+
+  <div class="card key">
+    <strong>Cách nhớ:</strong> <strong>Sym</strong> = cùng → <strong>1</strong> chìa khoá &nbsp;|&nbsp; <strong>Asym</strong> = không cùng → <strong>2</strong> chìa khoá
+  </div>
+
+  <h3>3.2 RSA — Rivest-Shamir-Adleman</h3>
+
+  <h4>Tạo khoá</h4>
+  <pre>1. Chọn p, q (số nguyên tố lớn)
+2. n = p × q                                → public
+3. φ(n) = (p-1)(q-1)                        → bí mật
+4. Chọn e ∈ [3, φ(n)-1]: gcd(e, φ(n)) = 1  → public (thường 65537)
+5. d = e⁻¹ mod φ(n)                         → private
+   (e×d ≡ 1 mod φ(n))
+
+Public key:  (n, e)
+Private key: (n, d)</pre>
+
+  <h4>Mã hoá &amp; Giải mã</h4>
+  <div class="two-col">
+    <div class="formula">C = P<sup>e</sup> mod n</div>
+    <div class="formula">P = C<sup>d</sup> mod n</div>
+  </div>
+
+  <h4>Tính d bằng Euclid mở rộng</h4>
+  <div class="card">
+    <strong>Ví dụ:</strong> p=7, q=13, e=5
+  </div>
+  <pre>n = 7×13 = 91
+φ(n) = 6×12 = 72
+
+Tìm d sao cho 5×d ≡ 1 (mod 72)
+
+Euclid:
+72 = 14×5 + 2
+ 5 =  2×2 + 1
+ 2 =  2×1 + 0
+
+Thế ngược:
+1 = 5 - 2×2
+  = 5 - 2×(72 - 14×5)
+  = 5 - 2×72 + 28×5
+  = 29×5 - 2×72
+
+<strong>d = 29</strong>  ✅
+Kiểm tra: 5×29 = 145 = 2×72 + 1</pre>
+
+  <h4>Các tấn công RSA</h4>
+  <table>
+    <tr><th>Tấn công</th><th>Cách phòng</th></tr>
+    <tr><td><strong>Phân tích n → p, q</strong></td><td>n ≥ 2048 bit</td></tr>
+    <tr><td><strong>Cube root</strong> (e=3, P³&lt;n)</td><td>e=65537 + <strong>padding</strong></td></tr>
+    <tr><td><strong>Blinding</strong> (giả mạo chữ ký)</td><td><strong>Hash trước khi ký</strong></td></tr>
+    <tr><td><strong>Common modulus</strong> (cùng n)</td><td>Không dùng chung n</td></tr>
+  </table>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <!-- PHẦN 4: CHỮ KÝ SỐ -->
+  <!-- ============================================================ -->
+  <h2 class="section-d">🅳 Phần 4: Chữ ký số (Digital Signature)</h2>
+
+  <h3>4.1 Vấn đề chữ ký số giải quyết</h3>
+  <table>
+    <tr><th>Vấn đề</th><th>Ý nghĩa</th></tr>
+    <tr><td><strong>Xác thực (Authentication)</strong></td><td>Đúng người gửi</td></tr>
+    <tr><td><strong>Toàn vẹn (Integrity)</strong></td><td>Không bị sửa trên đường</td></tr>
+    <tr><td><strong>Chống chối bỏ (Non-repudiation)</strong></td><td>Người gửi không thể chối</td></tr>
+  </table>
+
+  <h3>4.2 "Ngược" RSA — chữ ký số</h3>
+  <table>
+    <tr><th></th><th><span class="tag tag-blue">Mã hoá RSA</span></th><th><span class="tag tag-green">Chữ ký số RSA</span></th></tr>
+    <tr><td>Người gửi dùng</td><td><strong>Public của người NHẬN</strong> để mã hoá</td><td><strong>Private của MÌNH</strong> để ký</td></tr>
+    <tr><td>Người nhận dùng</td><td><strong>Private của MÌNH</strong> để giải mã</td><td><strong>Public của người GỬI</strong> để xác thực</td></tr>
+    <tr><td>Mục đích</td><td>Bí mật</td><td>Xác thực + toàn vẹn + chống chối</td></tr>
+  </table>
+
+  <h3>4.3 Quy trình ký và xác thực</h3>
+
+  <div class="two-col">
+    <div>
+      <h4>Ký (Sign)</h4>
+      <pre>Message M
+    │
+    ▼
+┌───────────┐
+│ H = hash(M)│  ← SHA-256
+└─────┬─────┘
+      │
+      ▼
+┌───────────┐
+│ Sig = H^d │  ← RSA ký
+│  mod n    │  bằng Private key
+└─────┬─────┘
+      │
+ Gửi: M + Sig</pre>
+    </div>
+    <div>
+      <h4>Xác thực (Verify)</h4>
+      <pre>Nhận: M' + Sig
+    │
+    ├── hash(M') → H₁
+    ├── Sig^e → H₂
+    │
+    └── H₁ == H₂ ?
+          ├── YES ✅
+          └── NO  ❌</pre>
+    </div>
+  </div>
+
+  <h3>4.4 Tại sao phải hash trước khi ký?</h3>
+  <table>
+    <tr><th>Lý do</th><th>Giải thích</th></tr>
+    <tr><td>✅ <strong>Giảm kích thước</strong></td><td>Tin nhắn dài → hash 256 bit → ký nhanh</td></tr>
+    <tr><td>✅ <strong>Chống Blinding</strong></td><td>Không hash, kẻ gian tạo chữ ký giả bằng toán</td></tr>
+    <tr><td>✅ <strong>Tốc độ</strong></td><td>RSA chậm — hash nhanh</td></tr>
+  </table>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <!-- PHẦN 5: BẢNG TỔNG KẾT -->
+  <!-- ============================================================ -->
+  <h2>🅴 Phần 5: Bảng tổng kết nhanh</h2>
+
+  <h3>Các con số quan trọng</h3>
+  <table>
+    <tr><th>Thuật toán</th><th>Block</th><th>Key</th><th>Vòng</th><th>Loại</th></tr>
+    <tr><td>DES</td><td>64</td><td>56</td><td>16</td><td><span class="tag tag-blue">Symmetric-Feistel</span></td></tr>
+    <tr><td>3DES</td><td>64</td><td>112/168</td><td>48 (16×3)</td><td><span class="tag tag-blue">Symmetric-Feistel</span></td></tr>
+    <tr><td>RSA</td><td>—</td><td>1024-4096</td><td>—</td><td><span class="tag tag-green">Asymmetric</span></td></tr>
+  </table>
+
+  <h3>Công thức cần nhớ</h3>
+  <pre>DES:
+  Lᵢ = Rᵢ₋₁
+  Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, Kᵢ)
+
+RSA:
+  n = p×q
+  φ(n) = (p-1)(q-1)
+  C = P<sup>e</sup> mod n
+  P = C<sup>d</sup> mod n
+  e×d ≡ 1 mod φ(n)
+
+Chữ ký số:
+  Sig = H<sup>d</sup> mod n          (ký)
+  H == Sig<sup>e</sup> mod n         (xác thực)
+
+<strong>Symmetric = 1 khoá</strong>
+<strong>Asymmetric = 2 khoá (Public + Private)</strong></pre>
+
+  <h3>Mối quan hệ khoá — dễ nhầm nhất!</h3>
+
+  <div class="two-col">
+    <div class="card" style="border-left: 4px solid var(--accent3);">
+      <strong style="color:var(--accent3);">🔐 MÃ HOÁ</strong>
+      <div style="margin-top:8px;">
+        Alice dùng <strong style="color:var(--accent);">Public của Bob</strong> để mã hoá<br>
+        → Bob dùng <strong style="color:var(--accent2);">Private của Bob</strong> để giải mã
+      </div>
+      <div style="margin-top:8px; color:var(--text-dim); font-size:0.9em;">
+        🎯 Mục đích: <strong>Bí mật</strong>
+      </div>
+    </div>
+    <div class="card" style="border-left: 4px solid var(--accent4);">
+      <strong style="color:var(--accent4);">✍️ CHỮ KÝ SỐ</strong>
+      <div style="margin-top:8px;">
+        Alice dùng <strong style="color:var(--accent2);">Private của Alice</strong> để ký<br>
+        → Bob dùng <strong style="color:var(--accent);">Public của Alice</strong> để xác thực
+      </div>
+      <div style="margin-top:8px; color:var(--text-dim); font-size:0.9em;">
+        🎯 Mục đích: <strong>Xác thực + Toàn vẹn + Chống chối</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="card key" style="margin-top:8px;">
+    <strong>📌 CÁCH NHỚ:</strong><br>
+    "Mã hoá → <em>bọc quà</em> = lấy ổ khoá mở (Public) của người nhận → chỉ người nhận có chìa (Private) mở được"<br>
+    "Chữ ký → <em>đóng dấu</em> = lấy dấu riêng (Private) của mình → ai cũng có tem đối chiếu (Public) để kiểm tra"
+  </div>
+
+  <hr>
+
+  <div class="footer">
+    Chúc anh Hyuse thi tốt! 💪😊
+  </div>
+
+</div>
+</body>
+</html>
